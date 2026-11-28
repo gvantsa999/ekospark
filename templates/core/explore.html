@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+{% include "components/page_hero.html" with key="hero-mountains" kicker="აღმოაჩინე" title="აირჩიე შენი გზა" lead="ტყედან მდინარემდე, თამაშიდან სიმულაციამდე." %}
+<section class="section container">
+  <div class="grid grid-4 mt-2">
+    <a href="{% url 'games:list' %}" class="card"><div class="icon-badge">🎮</div><h3>თამაშები</h3><p>ისწავლე თამაშით.</p></a>
+    <a href="{% url 'simulations:list' %}" class="card"><div class="icon-badge">🌋</div><h3>სიმულაციები</h3><p>ნახე სტიქიები მოქმედებაში.</p></a>
+    <a href="{% url 'nature:list' %}" class="card"><div class="icon-badge">🏞️</div><h3>ბუნება</h3><p>საქართველოს ლოკაციები.</p></a>
+    <a href="{% url 'learning:list' %}" class="card"><div class="icon-badge">📘</div><h3>სწავლა</h3><p>სტატიები და ქვიზები.</p></a>
+    <a href="{% url 'disasters:list' %}" class="card"><div class="icon-badge">⚠️</div><h3>კატასტროფები</h3><p>უსაფრთხოების გზამკვლევი.</p></a>
+    <a href="{% url 'gamification:list' %}" class="card"><div class="icon-badge">🎯</div><h3>გამოწვევები</h3><p>ყოველდღიური XP დავალებები.</p></a>
+  </div>
+</section>
+{% endblock %}

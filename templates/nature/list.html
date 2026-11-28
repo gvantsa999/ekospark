@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+{% include "components/page_hero.html" with key="hero-mountains" kicker="ბუნება" title="საქართველოს ბუნება" lead="გამოიკვლიე ეროვნული პარკები, ტყეები, მდინარეები და დაცული ტერიტორიები." %}
+<section class="section container">
+
+  <div class="hero-badges mt-2" style="margin-bottom:1.5rem;">
+    <a href="{% url 'nature:list' %}" class="hero-badge{% if not active_kind %} hero-badge-active{% endif %}" style="color:var(--forest-700);border-color:var(--forest-300);">ყველა</a>
+    {% for key, label in kinds %}
+    <a href="?kind={{ key }}" class="hero-badge{% if active_kind == key %} hero-badge-active{% endif %}" style="color:var(--forest-700);border-color:var(--forest-300);">{{ label }}</a>
+    {% endfor %}
+  </div>
+
+  <div class="grid grid-3">
+    {% for loc in locations %}
+    <a href="{{ loc.get_absolute_url }}" class="card media-card" style="text-decoration:none;">
+      {% if loc.image %}
+        <img src="{{ loc.image.url }}" alt="{{ loc.name }}" class="media-card-img" loading="lazy">
+      {% else %}
+        <div class="media-card-fallback">{{ loc.icon }}</div>
+      {% endif %}
+      <h3>{{ loc.name }}</h3>
+      <p>{{ loc.region }}</p>
+      <p>{{ loc.description|truncatewords:18 }}</p>
+      <span class="tag">{{ loc.get_kind_display }}</span>
+    </a>
+    {% empty %}
+    <p class="empty-state">ლოკაციები მალე დაემატება.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+{% include "components/game_banner.html" %}
+<section class="container">
+  <div class="game-shell fade-in" id="energy-game" data-slug="{{ game.slug }}" data-max-score="{{ game.max_score }}">
+    <div class="hud">
+      <div><h2 style="margin:0;">{{ game.icon }} {{ game.title }}</h2><p style="margin:0;">{{ game.subtitle }}</p></div>
+      <div style="display:flex;gap:.5rem;">
+        <span class="hud-stat">🔌 <span id="e-round">0</span>/<span id="e-total">6</span></span>
+        <span class="hud-stat">⚡ <span id="e-used">0</span>/<span id="e-budget">50</span>kWh</span>
+      </div>
+    </div>
+    <div id="e-start-screen" class="text-center">
+      <p>{{ game.instructions|default:"აირჩიე ენერგოეფექტური გადაწყვეტილებები ქალაქისთვის." }}</p>
+      <button class="btn btn-primary" id="e-start-btn">დაწყება ▶</button>
+    </div>
+    <div id="e-play-screen" class="game-stage" style="display:none;min-height:280px;">
+      <div class="slider-row" style="max-width:520px;">
+        <label>ენერგიის მოხმარება <span id="e-level-label">0%</span></label>
+        <div class="progress-track"><div class="progress-fill" id="e-level-bar" style="width:0%;"></div></div>
+      </div>
+      <h3 id="e-scenario" style="text-align:center;max-width:520px;"></h3>
+      <div class="grid grid-2" id="e-options" style="width:100%;max-width:520px;"></div>
+      <div class="game-feedback" id="e-feedback"></div>
+    </div>
+    <div id="e-end-screen" style="display:none;" class="text-center">
+      <h3 id="e-end-title"></h3>
+      <p id="e-end-desc"></p>
+      <button class="btn btn-primary" id="e-replay-btn">თავიდან თამაში 🔁</button>
+      <a href="{% url 'games:list' %}" class="btn btn-secondary">სხვა თამაშები</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block extra_js %}
+<script src="{% static 'js/games/energy.js' %}" defer></script>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}გვერდი ვერ მოიძებნა, EcoGeorgia{% endblock %}
+{% block content %}
+<section class="section container text-center">
+  <div class="card fade-in" style="max-width:520px;margin:3rem auto;">
+    <div class="icon-badge" style="font-size:2.4rem;margin:0 auto 1rem;">🧭</div>
+    <h1>404, გვერდი ვერ მოიძებნა</h1>
+    <p>საძიებელი გვერდი აღარ არსებობს ან გადატანილია. სცადე მთავარ გვერდზე დაბრუნება.</p>
+    <a href="{% url 'core:home' %}" class="btn btn-primary mt-2">მთავარ გვერდზე დაბრუნება</a>
+  </div>
+</section>
+{% endblock %}

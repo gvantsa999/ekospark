@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load photos %}
+{% block content %}
+{% include "components/page_hero.html" with key=disaster.kind kicker="სტიქია" title=disaster.title lead="" %}
+<section class="section container">
+  <div class="card fade-in" style="max-width:760px;margin:0 auto;">
+    
+    <h3>რა არის ეს?</h3>
+    <p>{{ disaster.what_is_it }}</p>
+
+    <h3>რატომ ხდება?</h3>
+    <p>{{ disaster.why_it_happens }}</p>
+
+    <h3>გაფრთხილების ნიშნები</h3>
+    <p>{{ disaster.warning_signs }}</p>
+
+    <div class="grid grid-2">
+      <div>
+        <h3>✅ რა უნდა გააკეთო</h3>
+        <p>{{ disaster.what_to_do }}</p>
+      </div>
+      <div>
+        <h3>🚫 რა არ უნდა გააკეთო</h3>
+        <p>{{ disaster.what_not_to_do }}</p>
+      </div>
+    </div>
+
+    <h3>მზადყოფნა</h3>
+    <p>{{ disaster.preparedness }}</p>
+
+    <div class="notice">ეს არის საგანმანათლებლო მასალა და არ ცვლის ოფიციალურ გაფრთხილებებს. საგანგებო სიტუაციაში დარეკე <strong>112</strong>-ზე.</div>
+    <p><a href="{% url 'simulations:run' disaster.kind %}" class="btn btn-primary">სცადე სიმულაცია</a> <a href="{% url 'preparedness:hub' %}" class="btn btn-secondary">მზადყოფნის ცენტრი</a></p>
+    <a href="{% url 'disasters:list' %}" class="btn btn-secondary mt-2">← კატასტროფების გვერდზე დაბრუნება</a>
+  </div>
+</section>
+{% endblock %}

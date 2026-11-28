@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+{% include "components/game_banner.html" %}
+<section class="container">
+  <div class="game-shell fade-in" id="quiz-game" data-slug="{{ game.slug }}" data-max-score="{{ game.max_score }}">
+    <div class="hud">
+      <div><h2 style="margin:0;">{{ game.icon }} {{ game.title }}</h2><p style="margin:0;">{{ game.subtitle }}</p></div>
+      <div style="display:flex;gap:.5rem;">
+        <span class="hud-stat">❓ <span id="qz-index">0</span>/<span id="qz-total">10</span></span>
+        <span class="hud-stat">⭐ <span id="qz-score">0</span></span>
+      </div>
+    </div>
+
+    <div id="qz-start-screen" class="text-center">
+      <p>{{ game.instructions|default:"უპასუხე რაც შეიძლება მეტ კითხვას სწორად!" }}</p>
+      <button class="btn btn-primary" id="qz-start-btn">დაწყება ▶</button>
+    </div>
+
+    <div id="qz-play-screen" class="game-stage" style="display:none;min-height:260px;">
+      <h3 id="qz-question" style="text-align:center;"></h3>
+      <div class="grid grid-2" id="qz-options" style="width:100%;max-width:520px;"></div>
+      <div class="game-feedback" id="qz-feedback"></div>
+    </div>
+
+    <div id="qz-end-screen" style="display:none;" class="text-center">
+      <h3>დასრულდა!</h3>
+      <p id="qz-end-desc"></p>
+      <button class="btn btn-primary" id="qz-replay-btn">თავიდან თამაში 🔁</button>
+      <a href="{% url 'games:list' %}" class="btn btn-secondary">სხვა თამაშები</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block extra_js %}
+<script src="{% static 'js/games/quiz.js' %}" defer></script>
+{% endblock %}

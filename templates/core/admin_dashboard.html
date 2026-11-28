@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}ადმინისტრატორის დაშბორდი, EcoGeorgia{% endblock %}
+{% block content %}
+<section class="section container">
+  <h1>📊 ადმინისტრატორის დაშბორდი</h1>
+  <p class="lead">პლატფორმის მდგომარეობის მოკლე მიმოხილვა. სრული კონტენტის მართვისთვის გამოიყენე <a href="/admin/">Django ადმინ პანელი</a>.</p>
+
+  <div class="grid grid-4 mt-2">
+    <div class="card"><h3>{{ stats.total_users }}</h3><p>სულ მომხმარებელი</p></div>
+    <div class="card"><h3>{{ stats.active_users }}</h3><p>აქტიური მომხმარებელი</p></div>
+    <div class="card"><h3>{{ stats.games }}</h3><p>თამაშები</p></div>
+    <div class="card"><h3>{{ stats.published_articles }}/{{ stats.articles }}</h3><p>გამოქვეყნებული სტატია</p></div>
+    <div class="card"><h3>{{ stats.nature_locations }}</h3><p>ბუნების ლოკაცია</p></div>
+    <div class="card"><h3>{{ stats.disasters }}</h3><p>ბუნებრივი კატასტროფა</p></div>
+    <div class="card"><h3>{{ stats.quiz_questions }}</h3><p>ქვიზის კითხვა</p></div>
+    <div class="card"><h3>{{ stats.completed_games }}</h3><p>დასრულებული თამაში</p></div>
+    <div class="card"><h3>{{ stats.total_xp }}</h3><p>სულ დაგროვილი XP</p></div>
+    <div class="card"><h3>{{ stats.challenge_completion_rate }}%</h3><p>გამოწვევის დასრულების მაჩვენებელი</p></div>
+  </div>
+
+  <div class="grid grid-2 mt-2">
+    <div class="card">
+      <h3>🎮 პოპულარული თამაშები</h3>
+      <ul class="list-clean">
+        {% for g in popular_games %}
+        <li>{{ g.game__title }}, {{ g.plays }} თამაში</li>
+        {% empty %}
+        <li>ჯერ არ არის ჩანაწერი.</li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div class="card">
+      <h3>🆕 ბოლოს დარეგისტრირებული მომხმარებლები</h3>
+      <ul class="list-clean">
+        {% for u in recent_users %}
+        <li>{{ u.username }}, {{ u.date_joined|date:"d.m.Y" }}</li>
+        {% empty %}
+        <li>ჯერ არ არის მომხმარებელი.</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+
+  <div class="card mt-2">
+    <h3>🕒 ბოლო აქტივობა</h3>
+    <ul class="list-clean">
+      {% for s in recent_scores %}
+      <li>{{ s.user.username }}, {{ s.game.title }}, ქულა {{ s.score }}, {{ s.created_at|date:"d.m.Y H:i" }}</li>
+      {% empty %}
+      <li>ჯერ არ არის აქტივობა.</li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+{% include "components/sim_banner.html" %}
+<section class="container">
+  <div class="sim-shell fade-in" id="flood-sim" data-slug="{{ sim.slug }}">
+    <div class="hud">
+      <div><h2 style="margin:0;">{{ sim.icon }} {{ sim.title }}</h2><p style="margin:0;">{{ sim.summary }}</p></div>
+      <span class="hud-stat">💧 მდინარის დონე: <span id="fl-level">0</span>%</span>
+    </div>
+
+    <div class="slider-row">
+      <label>წვიმის ინტენსივობა <span id="fl-rain-val">30</span>მმ/სთ</label>
+      <input type="range" id="fl-rain" min="0" max="100" value="30">
+    </div>
+
+    <div class="game-stage" style="min-height:280px;">
+      <svg viewBox="0 0 400 220" style="width:100%;max-width:480px;" id="fl-svg">
+        <rect x="0" y="0" width="400" height="220" fill="#cfe8f5"/>
+        <rect x="0" y="150" width="400" height="70" fill="#8a6d4b"/>
+        <rect x="40" y="120" width="50" height="40" fill="#7a5230"/>
+        <rect x="120" y="110" width="55" height="50" fill="#7a5230"/>
+        <rect x="220" y="115" width="50" height="45" fill="#7a5230"/>
+        <rect x="300" y="105" width="60" height="55" fill="#7a5230"/>
+        <rect id="fl-water" x="0" y="200" width="400" height="20" fill="#2b9bd6" opacity="0.85"/>
+      </svg>
+    </div>
+
+    <div class="game-controls">
+      <button class="btn btn-primary" id="fl-start">▶ დაწყება</button>
+      <button class="btn btn-secondary" id="fl-pause">⏸ პაუზა</button>
+      <button class="btn btn-secondary" id="fl-reset">↺ თავიდან</button>
+    </div>
+    <div class="game-feedback" id="fl-feedback"></div>
+
+    <div class="card mt-2">
+      <h3>რატომ ხდება ეს?</h3>
+      <p>{{ sim.description|default:"ძლიერი და ხანგრძლივი წვიმა ზრდის მდინარის დონეს, რაც იწვევს დატბორვას დაბლობ ზონებში." }}</p>
+      <h3>უსაფრთხოების რჩევები</h3>
+      <p>{{ sim.safety_tips|default:"დატბორვის დროს გადადი უფრო მაღალ ადგილას, მოერიდე დატბორილი გზების გავლას და ისმინე ოფიციალური გაფრთხილებები." }}</p>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block extra_js %}
+<script src="{% static 'js/simulations/flood.js' %}" defer></script>
+{% endblock %}

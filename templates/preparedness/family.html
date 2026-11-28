@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}ოჯახის გეგმა · EKOSPARK{% endblock %}
+{% block content %}
+{% include "components/page_hero.html" with key="preparedness" kicker="უსაფრთხოება" title="ოჯახის საგანგებო გეგმა" lead="შეთანხმდით წინასწარ: ვის დავურეკავთ, სად შევხვდებით და რა გვჭირდება." %}
+<section class="section container" style="max-width:900px;">
+  <div class="notice no-print"><strong>კონფიდენციალურობა:</strong> ინფორმაცია ინახება მხოლოდ შენს ბრაუზერში და არც ერთ სერვერზე არ იგზავნება.</div>
+  <h2>ოჯახის წევრები</h2>
+  <div id="members"></div>
+  <button class="tool-btn no-print" id="addMember" type="button">+ წევრის დამატება</button>
+
+  <h2 class="mt-2">შეხვედრის ადგილები და კომუნიკაცია</h2>
+  <label class="field"><span>პირველადი შეხვედრის ადგილი (სახლთან ახლოს)</span><input id="meet1" type="text" maxlength="120"></label>
+  <label class="field"><span>მეორადი შეხვედრის ადგილი (უბნის გარეთ)</span><input id="meet2" type="text" maxlength="120"></label>
+  <label class="field"><span>კონტაქტი სხვა ქალაქში ან სხვა უბანში</span><input id="outContact" type="text" maxlength="120"></label>
+  <label class="field"><span>კომუნიკაციის გეგმა</span><textarea id="commPlan" rows="3" maxlength="500" placeholder="მაგ.: ვის ვუკავშირდებით პირველ რიგში და როგორ ვატყობინებთ ერთმანეთს, რომ უსაფრთხოდ ვართ"></textarea></label>
+
+  <h2 class="mt-2">საჭირო ნივთების ჩამონათვალი</h2>
+  <div class="check-grid" id="supplies"></div>
+
+  <h2 class="mt-2">განსაკუთრებული საჭიროებები და მნიშვნელოვანი ინფორმაცია</h2>
+  <label class="field"><textarea id="notes" rows="4" maxlength="800" placeholder="მაგ.: მედიკამენტები, მოძრაობის სიძნელე, შინაური ცხოველები"></textarea></label>
+  <p class="notice">ნივთები უნდა მოერგოს ოჯახის წევრების რაოდენობას, ასაკს, ჯანმრთელობის საჭიროებებს და ადგილობრივ პირობებს.</p>
+
+  <div class="tool-bar no-print">
+    <button class="tool-btn" id="saveFamily" type="button">შენახვა</button>
+    <button class="tool-btn" id="exportTxt" type="button">ტექსტად გადმოწერა</button>
+    <button class="tool-btn" id="printFamily" type="button">დაბეჭდვა / PDF</button>
+    <button class="tool-btn" id="resetFamily" type="button">გასუფთავება</button>
+    <span id="status" role="status"></span>
+  </div>
+</section>
+{% endblock %}
+{% block extra_js %}<script src="{% static 'js/preparedness/family.js' %}" defer></script>{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+{% include "components/game_banner.html" %}
+<section class="container">
+  <div class="game-shell fade-in" id="recycling-game" data-slug="{{ game.slug }}" data-max-score="{{ game.max_score }}" data-xp="{{ game.xp_reward }}">
+    <div class="hud">
+      <div><h2 style="margin:0;">{{ game.icon }} {{ game.title }}</h2><p style="margin:0;">{{ game.subtitle }}</p></div>
+      <div style="display:flex;gap:.5rem;">
+        <span class="hud-stat">⏱ <span id="rc-time">30</span>s</span>
+        <span class="hud-stat">⭐ <span id="rc-score">0</span></span>
+      </div>
+    </div>
+
+    <div id="rc-start-screen" class="text-center">
+      <p>{{ game.instructions|default:"ჩააგდე ნაგავი სწორ ურნაში, სანამ დროა ამოიწურება!" }}</p>
+      <button class="btn btn-primary" id="rc-start-btn">დაწყება ▶</button>
+    </div>
+
+    <div id="rc-play-screen" style="display:none;">
+      <div class="items-tray" id="rc-tray"></div>
+      <div class="bins-row" id="rc-bins">
+        <div class="bin" data-bin="plastic">♻️<br>პლასტიკი</div>
+        <div class="bin" data-bin="paper">📄<br>ქაღალდი</div>
+        <div class="bin" data-bin="glass">🍾<br>მინა</div>
+        <div class="bin" data-bin="organic">🍂<br>ორგანული</div>
+      </div>
+      <div class="game-feedback" id="rc-feedback"></div>
+    </div>
+
+    <div id="rc-end-screen" style="display:none;" class="text-center">
+      <h3 id="rc-end-title">კარგი მუშაობა!</h3>
+      <p id="rc-end-desc"></p>
+      <p class="help-text">{{ game.educational_note }}</p>
+      <button class="btn btn-primary" id="rc-replay-btn">თავიდან თამაში 🔁</button>
+      <a href="{% url 'games:list' %}" class="btn btn-secondary">სხვა თამაშები</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block extra_js %}
+<script src="{% static 'js/games/recycling.js' %}" defer></script>
+{% endblock %}

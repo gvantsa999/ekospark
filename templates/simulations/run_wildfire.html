@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+{% include "components/sim_banner.html" %}
+<section class="container">
+  <div class="sim-shell fade-in" id="wf-sim" data-slug="{{ sim.slug }}">
+    <div class="hud">
+      <div><h2 style="margin:0;">{{ sim.icon }} {{ sim.title }}</h2><p style="margin:0;">{{ sim.summary }}</p></div>
+      <span class="hud-stat">🔥 დამწვარი: <span id="wf-burned">0</span>%</span>
+    </div>
+
+    <div class="grid grid-3">
+      <div class="slider-row"><label>ტემპერატურა <span id="wf-temp-val">30</span>°C</label><input type="range" id="wf-temp" min="15" max="45" value="30"></div>
+      <div class="slider-row"><label>ქარი <span id="wf-wind-val">20</span>კმ/სთ</label><input type="range" id="wf-wind" min="0" max="60" value="20"></div>
+      <div class="slider-row"><label>სიმშრალე <span id="wf-dry-val">50</span>%</label><input type="range" id="wf-dry" min="0" max="100" value="50"></div>
+    </div>
+
+    <div class="game-stage" style="min-height:280px;">
+      <div id="wf-grid" style="display:grid;grid-template-columns:repeat(20,1fr);gap:1px;width:100%;max-width:420px;aspect-ratio:1;"></div>
+    </div>
+
+    <div class="game-controls">
+      <button class="btn btn-primary" id="wf-start">🔥 ცეცხლის წაკიდება</button>
+      <button class="btn btn-secondary" id="wf-pause">⏸ პაუზა</button>
+      <button class="btn btn-secondary" id="wf-reset">↺ თავიდან</button>
+    </div>
+    <div class="game-feedback" id="wf-feedback"></div>
+
+    <div class="card mt-2">
+      <h3>რატომ ხდება ეს?</h3>
+      <p>{{ sim.description|default:"მაღალი ტემპერატურა, ძლიერი ქარი და მშრალი მცენარეულობა აჩქარებს ხანძრის გავრცელებას." }}</p>
+      <h3>უსაფრთხოების რჩევები</h3>
+      <p>{{ sim.safety_tips|default:"ხანძრის შემჩნევისას დაუყოვნებლივ დარეკე საგანგებო სამსახურში და დატოვე ტერიტორია ქარის საწინააღმდეგო მიმართულებით." }}</p>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block extra_js %}
+<script src="{% static 'js/simulations/wildfire.js' %}" defer></script>
+{% endblock %}

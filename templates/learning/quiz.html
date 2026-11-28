@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<section class="section container">
+  <div class="game-shell fade-in" id="lq-quiz" data-slug="{{ quiz.slug }}">
+    <h1>{{ quiz.title }}</h1>
+    <form id="lq-form">
+      {% for question in quiz.questions.all %}
+      <div class="card mt-2">
+        <h3>{{ forloop.counter }}. {{ question.text }}</h3>
+        {% for answer in question.answers.all %}
+        <label style="display:block;padding:.4rem 0;">
+          <input type="radio" name="q{{ question.id }}" value="{{ answer.id }}"> {{ answer.text }}
+        </label>
+        {% endfor %}
+      </div>
+      {% empty %}
+      <p class="empty-state">ეს ქვიზი ჯერ არ შეიცავს კითხვებს.</p>
+      {% endfor %}
+      <div class="text-center mt-2">
+        <button type="submit" class="btn btn-primary" id="lq-submit">პასუხების გაგზავნა ✅</button>
+      </div>
+    </form>
+    <div id="lq-result" class="text-center game-feedback"></div>
+  </div>
+</section>
+{% endblock %}
+{% block extra_js %}
+<script>
+document.getElementById("lq-form").addEventListener("submit", async function (e) {
+  e.preventDefault();
+  const form = e.target;
+  const answers = {};
+  form.querySelectorAll("input[type=radio]:checked").forEach((input) => {
+    const qid = input.name.replace("q", "");
+    answers[qid] = input.value;
+  });
+  const slug = document.getElementById("lq-quiz").dataset.slug;
+  try {
+    const result = await Eco.postJSON(`/learn/quiz/${slug}/submit/`, { answers });
+    document.getElementById("lq-result").textContent =
+      `${result.correct}/${result.total} სწორი პასუხი, +${result.xp_awarded} XP`;
+    document.getElementById("lq-result").className = "game-feedback good pop";
+    document.getElementById("lq-submit").disabled = true;
+  } catch (err) {
+    document.getElementById("lq-result").textContent = "შესვლა საჭიროა ქვიზის დასასრულებლად.";
+    document.getElementById("lq-result").className = "game-feedback bad";
+  }
+});
+</script>
+{% endblock %}

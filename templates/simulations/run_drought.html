@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+{% include "components/sim_banner.html" %}
+<section class="container">
+  <div class="sim-shell fade-in" id="dr-sim" data-slug="{{ sim.slug }}">
+    <div class="hud">
+      <div><h2 style="margin:0;">{{ sim.icon }} {{ sim.title }}</h2><p style="margin:0;">{{ sim.summary }}</p></div>
+      <span class="hud-stat">📅 დღე: <span id="dr-day">0</span>/60</span>
+    </div>
+
+    <div class="slider-row">
+      <label>თვიური ნალექი <span id="dr-rain-val">50</span>%</label>
+      <input type="range" id="dr-rain" min="0" max="100" value="50">
+    </div>
+
+    <div class="game-stage" style="min-height:260px;">
+      <div class="slider-row" style="max-width:420px;">
+        <label>წყლის ხელმისაწვდომობა <span id="dr-level-label">100%</span></label>
+        <div class="progress-track"><div class="progress-fill" id="dr-level-bar" style="width:100%;background:linear-gradient(90deg,#2b9bd6,#7fd8a6);"></div></div>
+      </div>
+      <div style="font-size:3.5rem;" id="dr-icon">🌾</div>
+    </div>
+
+    <div class="game-controls">
+      <button class="btn btn-primary" id="dr-start">▶ დროის დაჩქარება</button>
+      <button class="btn btn-secondary" id="dr-pause">⏸ პაუზა</button>
+      <button class="btn btn-secondary" id="dr-reset">↺ თავიდან</button>
+    </div>
+    <div class="game-feedback" id="dr-feedback"></div>
+
+    <div class="card mt-2">
+      <h3>რატომ ხდება ეს?</h3>
+      <p>{{ sim.description|default:"ხანგრძლივი დაბალი ნალექი ამცირებს წყლის მარაგებს ნიადაგში, მდინარეებსა და წყალსაცავებში." }}</p>
+      <h3>უსაფრთხოების რჩევები</h3>
+      <p>{{ sim.safety_tips|default:"გვალვის დროს დაზოგე წყალი, გამოიყენე ის მხოლოდ აუცილებელი საჭიროებისთვის." }}</p>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block extra_js %}
+<script src="{% static 'js/simulations/drought.js' %}" defer></script>
+{% endblock %}

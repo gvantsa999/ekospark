@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="section container">
+  <h1>🌋 სიმულაციების ლაბორატორია</h1>
+  <p class="lead">შეცვალე პარამეტრები და ნახე რეალურ დროში როგორ ვითარდება ბუნებრივი მოვლენები.</p>
+  <div class="grid grid-3">
+    {% for sim in sims %}
+    <a href="{{ sim.get_absolute_url }}" class="card" style="text-decoration:none;">
+      {% include "components/sim_thumb.html" %}
+      <h3>{{ sim.title }}</h3>
+      <p>{{ sim.summary }}</p>
+    </a>
+    {% empty %}
+    <p class="empty-state">სიმულაციები მალე დაემატება.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

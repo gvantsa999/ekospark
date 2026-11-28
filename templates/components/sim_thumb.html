@@ -1,0 +1,1 @@
+{% load photos %}{% sim_photo sim.slug as u %}<div class="thumb" data-photo="{% sim_key sim.slug %}"{% if u %} style="--photo:url('{{ u }}')"{% endif %} aria-hidden="true"><span>{{ sim.icon }}</span></div>

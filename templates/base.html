@@ -1,0 +1,32 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="EKOSPARK, გარემოსდაცვითი განათლებისა და სტიქიისთვის მზადყოფნის პლატფორმა.">
+<title>{% block title %}EKOSPARK · იცოდე. მოემზადე. დაიცავი.{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+Georgian:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/app.css' %}">
+{% block extra_css %}{% endblock %}
+</head>
+<body>
+{% csrf_token %}
+<a href="#main-content" class="skip-link">გვერდის შიგთავსზე გადასვლა</a>
+{% include "components/navbar.html" %}
+<main id="main-content">
+{% include "components/messages.html" %}
+{% block content %}{% endblock %}
+</main>
+{% include "components/footer.html" %}
+<script src="{% static 'js/navigation.js' %}" defer></script>
+<script src="{% static 'js/animations.js' %}" defer></script>
+<script src="{% static 'js/gamification.js' %}" defer></script>
+<script src="{% static 'js/main.js' %}" defer></script>
+<script src="{% static 'js/photos.js' %}" defer></script>
+<script src="{% static 'js/lang.js' %}" defer></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,1 @@
+{% load photos %}{% game_photo game.slug as u %}<div class="media-banner" data-photo="{% game_key game.slug %}"{% if u %} style="--photo:url('{{ u }}')"{% endif %} aria-hidden="true"></div>

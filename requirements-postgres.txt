@@ -1,0 +1,3 @@
+# Only needed when DATABASE_URL points to PostgreSQL (Docker / production).
+# Local development uses SQLite and does not need this file.
+psycopg[binary]>=3.2

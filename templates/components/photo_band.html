@@ -1,0 +1,9 @@
+{% load photos %}{% photo key as url %}
+<section class="photo-band" data-photo="{{ key }}"{% if url %} style="--photo:url('{{ url }}')"{% endif %}>
+  <div class="container">
+    {% if kicker %}<span class="kicker">{{ kicker }}</span>{% endif %}
+    <h2>{{ title }}</h2>
+    <p>{{ text }}</p>
+    {% if href %}<a href="{{ href }}" class="btn btn-sun">{{ label }}</a>{% endif %}
+  </div>
+</section>

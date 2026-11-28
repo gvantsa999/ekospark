@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+{% include "components/sim_banner.html" %}
+<section class="container">
+  <div class="sim-shell fade-in text-center">
+    <div class="icon-badge" style="margin:0 auto 1rem;">{{ sim.icon }}</div>
+    <h2>{{ sim.title }}</h2>
+    <p>{{ sim.description }}</p>
+    <a href="{% url 'simulations:list' %}" class="btn btn-primary">სხვა სიმულაციები</a>
+  </div>
+</section>
+{% endblock %}

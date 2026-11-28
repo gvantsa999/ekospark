@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+{% include "components/game_banner.html" %}
+<section class="container">
+  <div class="game-shell fade-in text-center">
+    <div class="icon-badge" style="margin:0 auto 1rem;">{{ game.icon }}</div>
+    <h2>{{ game.title }}</h2>
+    <p>{{ game.description }}</p>
+    <p class="help-text">ეს თამაში მალე დაემატება. სცადე სხვა თამაშები ამასობაში!</p>
+    <a href="{% url 'games:list' %}" class="btn btn-primary">სხვა თამაშები</a>
+  </div>
+</section>
+{% endblock %}

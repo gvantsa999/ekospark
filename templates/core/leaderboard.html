@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="section container">
+  <h1>🏆 ლიდერბორდი</h1>
+  <ol class="list-clean">
+    {% for p in top_profiles %}
+    <li style="display:flex;justify-content:space-between;">
+      <span>{{ forloop.counter }}. {{ p.user.username }} <span class="tag">Lv.{{ p.level }}</span></span>
+      <strong>{{ p.xp }} XP</strong>
+    </li>
+    {% empty %}
+    <p class="empty-state">ჯერ არავინაა რეიტინგში, იყავი პირველი! 🌱</p>
+    {% endfor %}
+  </ol>
+</section>
+{% endblock %}

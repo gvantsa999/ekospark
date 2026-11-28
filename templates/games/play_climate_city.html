@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+{% include "components/game_banner.html" %}
+<section class="container">
+  <div class="game-shell fade-in" id="cc-game" data-slug="{{ game.slug }}" data-max-score="{{ game.max_score }}">
+    <div class="hud">
+      <div><h2 style="margin:0;">{{ game.icon }} {{ game.title }}</h2><p style="margin:0;">{{ game.subtitle }}</p></div>
+      <div style="display:flex;gap:.5rem;">
+        <span class="hud-stat">🏙️ <span id="cc-round">0</span>/<span id="cc-total">6</span></span>
+        <span class="hud-stat">🛡️ <span id="cc-resilience">50</span>%</span>
+      </div>
+    </div>
+    <div id="cc-start-screen" class="text-center">
+      <p>{{ game.instructions|default:"მიიღე გადაწყვეტილებები, რომ ქალაქი უფრო მედეგი გახდეს კლიმატის ცვლილებების მიმართ." }}</p>
+      <button class="btn btn-primary" id="cc-start-btn">დაწყება ▶</button>
+    </div>
+    <div id="cc-play-screen" class="game-stage" style="display:none;min-height:280px;">
+      <div class="slider-row" style="max-width:520px;">
+        <label>ქალაქის მედეგობა <span id="cc-level-label">50%</span></label>
+        <div class="progress-track"><div class="progress-fill" id="cc-level-bar" style="width:50%;"></div></div>
+      </div>
+      <h3 id="cc-scenario" style="text-align:center;max-width:520px;"></h3>
+      <div class="grid grid-2" id="cc-options" style="width:100%;max-width:520px;"></div>
+      <div class="game-feedback" id="cc-feedback"></div>
+    </div>
+    <div id="cc-end-screen" style="display:none;" class="text-center">
+      <h3 id="cc-end-title"></h3>
+      <p id="cc-end-desc"></p>
+      <button class="btn btn-primary" id="cc-replay-btn">თავიდან თამაში 🔁</button>
+      <a href="{% url 'games:list' %}" class="btn btn-secondary">სხვა თამაშები</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block extra_js %}
+<script src="{% static 'js/games/climate-city.js' %}" defer></script>
+{% endblock %}

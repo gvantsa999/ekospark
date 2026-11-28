@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+{% include "components/page_hero.html" with key="forest" kicker="თამაშები" title="ისწავლე თამაშით" lead="დაიცავი ბუნება, გადაარჩინე ტყე, დაგეგმე ქალაქი და მოემზადე საგანგებო სიტუაციისთვის." %}
+<section class="section container">
+  {% for category in categories %}
+  <h2 class="mt-2">{{ category.icon }} {{ category.name }}</h2>
+  <div class="grid grid-3">
+    {% for game in category.games.all %}
+    {% if game.is_active %}
+    <a href="{{ game.get_absolute_url }}" class="card" style="text-decoration:none;">
+      {% include "components/game_thumb.html" %}
+      <h3>{{ game.title }}</h3>
+      <p>{{ game.subtitle }}</p>
+      <div class="card-footer">
+        <span class="tag tag-{{ game.difficulty }}">{{ game.get_difficulty_display }}</span>
+        <span class="badge-pill">⚡ {{ game.xp_reward }} XP</span>
+      </div>
+    </a>
+    {% endif %}
+    {% endfor %}
+  </div>
+  {% empty %}
+  <p class="empty-state">თამაშები მალე დაემატება.</p>
+  {% endfor %}
+</section>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="section container">
+  <div class="card fade-in" style="max-width:760px;margin:0 auto;">
+    {% if location.image %}
+      <img src="{{ location.image.url }}" alt="{{ location.name }}" class="article-cover" loading="lazy">
+      {% if location.image_credit %}<p class="help-text">ფოტო, {{ location.image_credit }}</p>{% endif %}
+    {% else %}
+      <div class="icon-badge" style="font-size:2rem;">{{ location.icon }}</div>
+    {% endif %}
+    <span class="tag">{{ location.get_kind_display }} · {{ location.region }}</span>
+    <h1>{{ location.name }}</h1>
+    <p>{{ location.description }}</p>
+    {% if location.ecosystem %}<h3>ეკოსისტემა</h3><p>{{ location.ecosystem }}</p>{% endif %}
+    {% if location.wildlife %}<h3>ველური ბუნება</h3><p>{{ location.wildlife }}</p>{% endif %}
+    {% if location.importance %}<h3>მნიშვნელობა</h3><p>{{ location.importance }}</p>{% endif %}
+    <a href="{% url 'nature:list' %}" class="btn btn-secondary mt-2">← ბუნების გვერდზე დაბრუნება</a>
+  </div>
+</section>
+{% endblock %}

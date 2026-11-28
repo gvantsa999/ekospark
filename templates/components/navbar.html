@@ -1,0 +1,58 @@
+{% load static %}
+{% with app=request.resolver_match.app_name %}
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="{% url 'core:home' %}" class="brand" aria-label="EKOSPARK მთავარი გვერდი">
+      <svg class="brand-svg" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#174C35" stroke="#A78B71" stroke-width="1.5"/><path d="M12 27c0-9 6-14 16-14 0 10-5 16-14 16" fill="#65A875"/><path d="M12 28c4-6 8-9 14-12" stroke="#102B21" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+      <span class="brand-text notranslate" translate="no">EKO<strong>SPARK</strong></span>
+    </a>
+
+    <div class="lang-switch notranslate" translate="no" role="group" aria-label="ენა / Language">
+      <button type="button" data-lang="ka" aria-pressed="true">GEO</button>
+      <button type="button" data-lang="en" aria-pressed="false">ENG</button>
+    </div>
+
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="მენიუს გახსნა">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav id="primaryNav" class="primary-nav" aria-label="მთავარი ნავიგაცია">
+      <a href="{% url 'games:list' %}" {% if app == 'games' %}class="is-active" aria-current="page"{% endif %}>თამაშები</a>
+      <a href="{% url 'simulations:list' %}" {% if app == 'simulations' %}class="is-active" aria-current="page"{% endif %}>სიმულაციები</a>
+      <a href="{% url 'learning:list' %}" {% if app == 'learning' %}class="is-active" aria-current="page"{% endif %}>სწავლა</a>
+      <a href="{% url 'nature:list' %}" {% if app == 'nature' %}class="is-active" aria-current="page"{% endif %}>ბუნება</a>
+      <details class="nav-drop">
+        <summary>უსაფრთხოება</summary>
+        <div class="nav-drop-menu">
+          <a href="{% url 'disasters:list' %}">სტიქიები</a>
+          <a href="{% url 'preparedness:hub' %}">მზადყოფნის ცენტრი</a>
+          <a href="{% url 'games:play' 'emergency-kit' %}">საევაკუაციო ჩანთა</a>
+          <a href="{% url 'preparedness:evacuation' %}">ევაკუაციის გეგმა</a>
+          <a href="{% url 'preparedness:family' %}">ოჯახის გეგმა</a>
+          <a href="{% url 'preparedness:map' %}">საქართველოს რუკა</a>
+        </div>
+      </details>
+      <a href="{% url 'gamification:list' %}" {% if app == 'gamification' %}class="is-active" aria-current="page"{% endif %}>გამოწვევები</a>
+      <a href="{% url 'core:about' %}">პროექტის შესახებ</a>
+      {% if user.is_staff %}
+        <a href="{% url 'core:admin_dashboard' %}">დაშბორდი</a>
+      {% endif %}
+      {% if user.is_authenticated %}
+        <a href="{% url 'accounts:profile' %}" class="nav-profile">
+          {% if nav_profile %}
+            <span class="xp-pill">⚡ {{ nav_profile.xp }} XP · Lv.{{ nav_profile.level }}</span>
+          {% endif %}
+          ჩემი პროგრესი
+        </a>
+        <form method="post" action="{% url 'accounts:logout' %}" class="inline-form">
+          {% csrf_token %}
+          <button type="submit" class="link-button">გასვლა</button>
+        </form>
+      {% else %}
+        <a href="{% url 'accounts:login' %}">შესვლა</a>
+        <a href="{% url 'accounts:signup' %}" class="btn btn-primary btn-sm">დარეგისტრირდი</a>
+      {% endif %}
+    </nav>
+  </div>
+</header>
+{% endwith %}

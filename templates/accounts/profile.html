@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="section container">
+  <div class="xp-banner fade-in">
+    <div class="avatar-circle">{{ profile.get_avatar_display }}</div>
+    <div class="grow">
+      <h2 style="margin:0;">{{ user.username }}</h2>
+      <p style="margin:0;">{{ profile.get_explorer_type_display|default:"მკვლევარის ტიპი არჩეული არაა" }} · დონე {{ profile.level }}</p>
+    </div>
+    <div class="badge-pill">⚡ {{ profile.xp }} XP</div>
+  </div>
+
+  <div class="grid grid-2 mt-2">
+    <div class="card">
+      <h3>🏅 ბეჯები</h3>
+      {% if badges %}
+      <ul class="list-clean">
+        {% for ub in badges %}<li>{{ ub.badge.icon }} {{ ub.badge.name }}</li>{% endfor %}
+      </ul>
+      {% else %}<p class="empty-state">ჯერ ბეჯები არ გაქვს, ითამაშე და მოიპოვე!</p>{% endif %}
+    </div>
+    <div class="card">
+      <h3>🎯 შესრულებული გამოწვევები</h3>
+      {% if challenges %}
+      <ul class="list-clean">
+        {% for uc in challenges %}<li>{{ uc.challenge.title }}</li>{% endfor %}
+      </ul>
+      {% else %}<p class="empty-state">ჯერ არცერთი გამოწვევა არაა შესრულებული.</p>{% endif %}
+    </div>
+  </div>
+
+  <div class="card mt-2">
+    <h3>📊 ბოლო შედეგები</h3>
+    {% if scores %}
+    <ul class="list-clean">
+      {% for s in scores %}
+      <li style="display:flex;justify-content:space-between;">
+        <span>{{ s.game.title }}</span><strong>{{ s.score }} ქულა · +{{ s.xp_awarded }} XP</strong>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}<p class="empty-state">ჯერ არცერთი თამაში არ დაგისრულებია.</p>{% endif %}
+  </div>
+</section>
+{% endblock %}

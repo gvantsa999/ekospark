@@ -1,0 +1,35 @@
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <strong class="notranslate" translate="no" style="font-family:var(--font-display);font-size:1.5rem;">EKOSPARK</strong>
+        <p class="footer-slogan">„იცოდე. მოემზადე. დაიცავი.“</p>
+        <p>გარემოსდაცვითი განათლებისა და სტიქიისთვის მზადყოფნის ინტერაქტიული პლატფორმა.</p>
+      </div>
+      <div>
+        <h4>ნავიგაცია</h4>
+        <a href="{% url 'core:home' %}">მთავარი</a>
+        <a href="{% url 'games:list' %}">თამაშები</a>
+        <a href="{% url 'simulations:list' %}">სიმულაციები</a>
+        <a href="{% url 'gamification:list' %}">გამოწვევები</a>
+        <a href="{% url 'core:leaderboard' %}">ლიდერბორდი</a>
+      </div>
+      <div>
+        <h4>განათლება</h4>
+        <a href="{% url 'learning:list' %}">სტატიები და ქვიზები</a>
+        <a href="{% url 'nature:list' %}">საქართველოს ბუნება</a>
+        <a href="{% url 'disasters:list' %}">სტიქიები</a>
+      </div>
+      <div>
+        <h4>უსაფრთხოება</h4>
+        <a href="{% url 'preparedness:hub' %}">მზადყოფნის ცენტრი</a>
+        <a href="{% url 'preparedness:evacuation' %}">ევაკუაციის გეგმა</a>
+        <a href="{% url 'preparedness:family' %}">ოჯახის გეგმა</a>
+        <a href="{% url 'preparedness:map' %}">საქართველოს რუკა</a>
+        <a href="{% url 'core:about' %}">პროექტის შესახებ</a>
+      </div>
+    </div>
+    <div class="footer-credit notranslate" translate="no">განხორციელებულია „კლიმატის ელჩების“ მიერ გარემოსდაცვითი ინფორმაციისა და განათლების ცენტრის მხარდაჭერით.</div>
+    <p class="footer-copy">© {% now "Y" %} EKOSPARK · ფოტოები: <a href="https://commons.wikimedia.org" rel="noopener" target="_blank" style="display:inline;color:var(--sun-500)">Wikimedia Commons</a>-ის თავისუფალი ლიცენზიებით.</p>
+  </div>
+</footer>

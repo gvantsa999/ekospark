@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="section container">
+  <h1>🎯 გამოწვევები</h1>
+  <p class="lead">შეასრულე ყოველდღიური გამოწვევები და მიიღე XP.</p>
+  <div class="grid grid-3">
+    {% for challenge in challenges %}
+    <div class="card">
+      <div class="icon-badge">{{ challenge.icon }}</div>
+      <h3>{{ challenge.title }}</h3>
+      <p>{{ challenge.description }}</p>
+      <div class="card-footer">
+        <span class="badge-pill">⚡ {{ challenge.xp_reward }} XP</span>
+      </div>
+      {% if user.is_authenticated %}
+        {% if challenge.id in user_map %}
+          <span class="btn btn-secondary btn-block mt-2" style="pointer-events:none;">შესრულებულია ✔</span>
+        {% else %}
+          <button class="btn btn-primary btn-block mt-2" data-challenge-complete="{{ challenge.slug }}">შესრულება</button>
+        {% endif %}
+      {% else %}
+        <a href="{% url 'accounts:login' %}" class="btn btn-primary btn-block mt-2">შედი XP-ის მისაღებად</a>
+      {% endif %}
+    </div>
+    {% empty %}
+    <p class="empty-state">გამოწვევები მალე დაემატება.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

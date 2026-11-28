@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}საქართველოს რუკა · EKOSPARK{% endblock %}
+{% block content %}
+{% include "components/page_hero.html" with key="map" kicker="უსაფრთხოება" title="საქართველოს რეგიონები და სტიქიები" lead="აირჩიე რეგიონი და გაიგე საგანმანათლებლო ინფორმაცია." %}
+<section class="section container">
+  <div class="notice"><strong>მნიშვნელოვანია:</strong> რუკა საგანმანათლებლოა, სქემატურია და არ არის მასშტაბური. იგი არ აჩვენებს რეალურ დროში გაფრთხილებებს და არ შეიცავს რისკის დონეებს. ოფიციალური ინფორმაციისთვის მიმართე საგანგებო სიტუაციების მართვის სამსახურს ან დარეკე 112-ზე.</div>
+  <div class="map-layout">
+    <div class="hazard-map" role="group" aria-label="საქართველოს რეგიონები">
+      {% for r in regions %}<button type="button" class="region-tile" data-slug="{{ r.slug }}" aria-pressed="false" style="{{ r.style }}">{{ r.name }}</button>{% endfor %}
+    </div>
+    <div class="card" id="panel" aria-live="polite">
+      <h3 id="pTitle">აირჩიე რეგიონი</h3>
+      <p id="pAbout">დააჭირე რეგიონს რუკაზე.</p>
+      <div id="pEvents"></div>
+    </div>
+  </div>
+  <h2 class="mt-2">გაიგე სტიქიების შესახებ</h2>
+  <div class="grid grid-3">
+    {% for d in disasters %}<a href="{{ d.get_absolute_url }}" class="card"><div class="icon-badge">{{ d.icon }}</div><h3>{{ d.title }}</h3><p>რა არის, რატომ ხდება და როგორ მოვიქცეთ.</p></a>{% endfor %}
+  </div>
+  <h2 class="mt-2">ზოგადი რეკომენდაციები</h2>
+  <ul>{% for b in basics %}<li>{{ b }}</li>{% endfor %}</ul>
+  <p class="notice">ისტორიული მაგალითები მოცემულია საგანმანათლებლო მიზნით და გამოქვეყნებამდე უნდა გადამოწმდეს ოფიციალურ წყაროებზე (გარემოს ეროვნული სააგენტო, საგანგებო სიტუაციების მართვის სამსახური).</p>
+</section>
+{{ payload|json_script:"regions-data" }}
+{% endblock %}
+{% block extra_js %}<script src="{% static 'js/preparedness/map.js' %}" defer></script>{% endblock %}

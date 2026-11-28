@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="container">
+  <div class="form-card fade-in" style="max-width:640px;">
+    <h1>რა ტიპის მკვლევარი ხარ?</h1>
+    <p>აირჩიე შენი პროფილი, ეს დაგვეხმარება პერსონალიზებული კონტენტის შემოთავაზებაში.</p>
+    <form method="post" novalidate>
+      {% csrf_token %}
+      <div class="field">
+        <div class="radio-grid">
+          {% for radio in form.explorer_type %}
+          <label class="radio-card">{{ radio.tag }} {{ radio.choice_label }}</label>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="field">
+        <label>აირჩიე ავატარი</label>
+        <div class="radio-grid">
+          {% for radio in form.avatar %}
+          <label class="radio-card">{{ radio.tag }} {{ radio.choice_label }}</label>
+          {% endfor %}
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block mt-2">დაწყება 🚀</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

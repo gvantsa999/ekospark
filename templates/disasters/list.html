@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% load photos %}
+{% block content %}
+{% include "components/page_hero.html" with key="storm" kicker="უსაფრთხოება" title="ბუნებრივი კატასტროფები" lead="ისწავლე რა არის, რატომ ხდება და როგორ მოემზადო თითოეული სტიქიისთვის." %}
+<section class="section container">
+  <div class="grid grid-3">
+    {% for d in disasters %}
+    {% photo d.kind as dphoto %}
+    <a href="{{ d.get_absolute_url }}" class="photo-card" data-photo="{{ d.kind }}">{% if dphoto %}<img src="{{ dphoto }}" alt="{{ d.title }}" loading="lazy">{% endif %}<span class="emoji">{{ d.icon }}</span><div class="overlay"><h3>{{ d.title }}</h3><p>{{ d.what_is_it|truncatewords:14 }}</p></div></a>
+    {% empty %}
+    <p class="empty-state">კონტენტი მალე დაემატება.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

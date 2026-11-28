@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}მზადყოფნის ცენტრი · EKOSPARK{% endblock %}
+{% block content %}
+{% include "components/page_hero.html" with key="preparedness" kicker="უსაფრთხოება" title="მზადყოფნის ცენტრი" lead="ინსტრუმენტები, რომლებიც დაგეხმარება სტიქიისთვის წინასწარ მომზადებაში." %}
+<section class="section container">
+  <div class="grid grid-3">
+    <a href="{% url 'games:play' 'emergency-kit' %}" class="card"><div class="icon-badge">🎒</div><h3>საევაკუაციო ჩანთა</h3><p>შეკრიბე საჭირო ნივთები და გაიგე, რატომ არის თითოეული მნიშვნელოვანი.</p></a>
+    <a href="{% url 'preparedness:evacuation' %}" class="card"><div class="icon-badge">🏠</div><h3>ევაკუაციის გეგმა</h3><p>დახაზე სახლის გეგმა, გასასვლელები და შეხვედრის ადგილი.</p></a>
+    <a href="{% url 'preparedness:family' %}" class="card"><div class="icon-badge">👨‍👩‍👧</div><h3>ოჯახის გეგმა</h3><p>საკონტაქტო ნომრები, კომუნიკაციის გეგმა და საჭიროებები.</p></a>
+    <a href="{% url 'preparedness:map' %}" class="card"><div class="icon-badge">🗺️</div><h3>საქართველოს რუკა</h3><p>რეგიონები და საგანმანათლებლო ინფორმაცია.</p></a>
+    <a href="{% url 'disasters:list' %}" class="card"><div class="icon-badge">⚠️</div><h3>სტიქიები</h3><p>რა არის, რატომ ხდება და როგორ მოვიქცეთ.</p></a>
+    <a href="{% url 'simulations:list' %}" class="card"><div class="icon-badge">🌋</div><h3>სიმულაციები</h3><p>ივარჯიშე უსაფრთხო გარემოში.</p></a>
+  </div>
+  <div class="notice">საგანგებო სიტუაციის შემთხვევაში დარეკე <strong>112</strong>-ზე. ეს ინსტრუმენტები საგანმანათლებლოა და არ ცვლის ოფიციალურ ინსტრუქციებს.</div>
+</section>
+{% endblock %}

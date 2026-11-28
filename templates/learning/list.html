@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% load photos %}
+{% block content %}
+{% include "components/page_hero.html" with key="river" kicker="სწავლა" title="სტატიები და ქვიზები" lead="საქართველოს ბუნების, კლიმატისა და უსაფრთხოების შესახებ." %}
+<section class="section container">
+
+  {% if featured_articles %}
+  <h2 class="mt-2">გამორჩეული სტატიები</h2>
+  <div class="grid grid-3">
+    {% for article in featured_articles %}
+    <a href="{{ article.get_absolute_url }}" class="card media-card" style="text-decoration:none;">
+      {% if article.cover_image %}
+        <img src="{{ article.cover_image.url }}" alt="{{ article.title }}" class="media-card-img" loading="lazy">
+      {% else %}
+        <div class="media-card-fallback" data-photo="{% article_key article %}">📄</div>
+      {% endif %}
+      <h3>{{ article.title }}</h3>
+      <p>{{ article.summary }}</p>
+      <span class="tag">{{ article.reading_minutes }} წთ კითხვა</span>
+    </a>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {% for topic in topics %}
+  {% if topic.articles.all or topic.quizzes.all %}
+  <h2 class="mt-2">{{ topic.icon }} {{ topic.title }}</h2>
+  <div class="grid grid-3">
+    {% for article in topic.articles.all %}
+    <a href="{{ article.get_absolute_url }}" class="card media-card" style="text-decoration:none;">
+      {% if article.cover_image %}
+        <img src="{{ article.cover_image.url }}" alt="{{ article.title }}" class="media-card-img" loading="lazy">
+      {% else %}
+        <div class="media-card-fallback" data-photo="{% article_key article %}">📄</div>
+      {% endif %}
+      <h3>{{ article.title }}</h3>
+      <p>{{ article.summary }}</p>
+      <span class="tag">{{ article.reading_minutes }} წთ კითხვა</span>
+    </a>
+    {% endfor %}
+    {% for quiz in topic.quizzes.all %}
+    <a href="{{ quiz.get_absolute_url }}" class="card" style="text-decoration:none;">
+      <div class="icon-badge">❓</div>
+      <h3>{{ quiz.title }}</h3>
+      <p>ქვიზი, {{ quiz.questions.count }} კითხვა</p>
+      <span class="badge-pill">⚡ {{ quiz.xp_reward }} XP</span>
+    </a>
+    {% endfor %}
+  </div>
+  {% endif %}
+  {% empty %}
+  <p class="empty-state">კონტენტი მალე დაემატება.</p>
+  {% endfor %}
+</section>
+{% endblock %}

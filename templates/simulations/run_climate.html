@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+{% include "components/sim_banner.html" %}
+<section class="container">
+  <div class="sim-shell fade-in" id="cl-sim" data-slug="{{ sim.slug }}">
+    <div class="hud">
+      <div><h2 style="margin:0;">{{ sim.icon }} {{ sim.title }}</h2><p style="margin:0;">{{ sim.summary }}</p></div>
+      <span class="hud-stat">🌡️ +<span id="cl-temp">0.0</span>°C</span>
+    </div>
+
+    <div class="slider-row">
+      <label>წლიური ემისიები <span id="cl-emit-val">50</span>%</label>
+      <input type="range" id="cl-emit" min="0" max="100" value="50">
+    </div>
+
+    <div class="game-stage" style="min-height:280px;">
+      <svg viewBox="0 0 400 220" style="width:100%;max-width:480px;" id="cl-svg">
+        <rect x="0" y="0" width="400" height="220" fill="#a9e0f5"/>
+        <rect x="0" y="170" width="400" height="50" fill="#2b9bd6"/>
+        <polygon id="cl-ice" points="20,170 90,170 55,100" fill="#ffffff"/>
+        <polygon points="150,170 220,170 185,60" fill="#7fd8a6"/>
+        <rect x="260" y="130" width="30" height="40" fill="#7a5230"/>
+        <rect x="310" y="120" width="40" height="50" fill="#7a5230"/>
+        <circle id="cl-sun" cx="350" cy="45" r="24" fill="#f6b93b"/>
+      </svg>
+      <div class="slider-row" style="max-width:420px;">
+        <label>წელი <span id="cl-year">2026</span></label>
+        <div class="progress-track"><div class="progress-fill" id="cl-year-bar" style="width:0%;"></div></div>
+      </div>
+    </div>
+
+    <div class="game-controls">
+      <button class="btn btn-primary" id="cl-start">▶ დროის დაჩქარება (2026–2076)</button>
+      <button class="btn btn-secondary" id="cl-pause">⏸ პაუზა</button>
+      <button class="btn btn-secondary" id="cl-reset">↺ თავიდან</button>
+    </div>
+    <div class="game-feedback" id="cl-feedback"></div>
+
+    <div class="card mt-2">
+      <h3>რატომ ხდება ეს?</h3>
+      <p>{{ sim.description|default:"სათბურის გაზების მაღალმა ემისიებმა შეიძლება გაზარდოს გლობალური საშუალო ტემპერატურა, რაც გავლენას ახდენს მყინვარებზე, ეკოსისტემებსა და ამინდის მოვლენებზე." }}</p>
+      <h3>რჩევები</h3>
+      <p>{{ sim.safety_tips|default:"ემისიების შემცირება, განახლებადი ენერგია, საზოგადოებრივი ტრანსპორტი და ტყეების დაცვა, ანელებს კლიმატის ცვლილებას." }}</p>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block extra_js %}
+<script src="{% static 'js/simulations/climate.js' %}" defer></script>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load photos %}
+{% block content %}
+{% if not article.cover_image %}<div class="media-banner" data-photo="{% article_key article %}" aria-hidden="true"></div>{% endif %}
+<section class="section container">
+  <div class="card fade-in" style="max-width:760px;margin:0 auto;">
+    {% if article.cover_image %}
+      <img src="{{ article.cover_image.url }}" alt="{{ article.title }}" class="article-cover" loading="lazy">
+    {% endif %}
+    <span class="tag">{{ article.topic.title }}</span>
+    {% if not article.published %}<span class="tag" style="background:#ffe1e0;color:#7a1f1c;">დაუდასტურებელი, მხოლოდ სტაფისთვის</span>{% endif %}
+    <h1>{{ article.title }}</h1>
+    <p class="help-text">{{ article.reading_minutes }} წუთი კითხვა{% if article.author %} · ავტორი, {{ article.author.get_full_name|default:article.author.username }}{% endif %}</p>
+    <div style="white-space:pre-line;">{{ article.body }}</div>
+    <a href="{% url 'learning:list' %}" class="btn btn-secondary mt-2">← სწავლის გვერდზე დაბრუნება</a>
+  </div>
+</section>
+{% endblock %}

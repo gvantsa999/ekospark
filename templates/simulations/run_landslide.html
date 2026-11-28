@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+{% include "components/sim_banner.html" %}
+<section class="container">
+  <div class="sim-shell fade-in" id="ls-sim" data-slug="{{ sim.slug }}">
+    <div class="hud">
+      <div><h2 style="margin:0;">{{ sim.icon }} {{ sim.title }}</h2><p style="margin:0;">{{ sim.summary }}</p></div>
+      <span class="hud-stat">⚠️ რისკი: <span id="ls-risk">0</span>%</span>
+    </div>
+
+    <div class="grid grid-3">
+      <div class="slider-row"><label>წვიმა <span id="ls-rain-val">30</span>მმ</label><input type="range" id="ls-rain" min="0" max="100" value="30"></div>
+      <div class="slider-row"><label>ფერდობის დახრილობა <span id="ls-slope-val">30</span>°</label><input type="range" id="ls-slope" min="0" max="60" value="30"></div>
+      <div class="slider-row"><label>ნიადაგის სისველე <span id="ls-soil-val">40</span>%</label><input type="range" id="ls-soil" min="0" max="100" value="40"></div>
+    </div>
+
+    <div class="game-stage" style="min-height:260px;">
+      <svg viewBox="0 0 400 220" style="width:100%;max-width:480px;">
+        <polygon points="0,220 0,120 400,190 400,220" fill="#7a5230"/>
+        <polygon id="ls-slide" points="0,220 0,120 120,140 60,220" fill="#5c3f22" opacity="0"/>
+        <rect x="250" y="140" width="40" height="35" fill="#1a6e4c"/>
+        <rect x="310" y="150" width="40" height="30" fill="#2fa96b"/>
+      </svg>
+    </div>
+
+    <div class="text-center"><button class="btn btn-primary" id="ls-calc">რისკის გამოთვლა 🧮</button>
+      <button class="btn btn-secondary" id="ls-reset">↺ თავიდან</button></div>
+    <div class="game-feedback" id="ls-feedback"></div>
+
+    <div class="card mt-2">
+      <h3>რატომ ხდება ეს?</h3>
+      <p>{{ sim.description|default:"ძლიერი წვიმა ასველებს ნიადაგს და ციცაბო ფერდობებზე ზრდის მეწყრის რისკს." }}</p>
+      <h3>უსაფრთხოების რჩევები</h3>
+      <p>{{ sim.safety_tips|default:"თუ ცხოვრობ ფერდობთან ახლოს, ყურადღება მიაქციე ნიადაგში ბზარებს და უჩვეულო ხმებს ძლიერი წვიმის შემდეგ." }}</p>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block extra_js %}
+<script src="{% static 'js/simulations/landslide.js' %}" defer></script>
+{% endblock %}

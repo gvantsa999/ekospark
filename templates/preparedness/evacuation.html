@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}ევაკუაციის გეგმა · EKOSPARK{% endblock %}
+{% block content %}
+{% include "components/page_hero.html" with key="preparedness" kicker="უსაფრთხოება" title="სახლის ევაკუაციის გეგმა" lead="დახაზე შენი სახლის გეგმა, მონიშნე გასასვლელები და შეხვედრის ადგილი." %}
+<section class="section container">
+  <div class="notice no-print"><strong>შენიშვნა:</strong> მარშრუტები უნდა შეესაბამებოდეს შენი შენობის რეალურად ხელმისაწვდომ გასასვლელებს და უსაფრთხო პირობებს. ეს ინსტრუმენტი საგანმანათლებლოა და არ ცვლის უსაფრთხოების პროფესიონალურ შეფასებას.</div>
+  <details class="notice no-print" open>
+    <summary><strong>როგორ გამოვიყენო</strong></summary>
+    <ol>
+      <li>აირჩიე შაბლონი ან დაიწყე ცარიელი ბადით.</li>
+      <li>აირჩიე ხელსაწყო და დახაზე ოთახები, კედლები, კარები, ფანჯრები და გასასვლელები. ოთახის სახელი ჩაწერე ველში.</li>
+      <li>მთავარი მარშრუტისთვის დააჭირე წერტილებს და დაასრულე ღილაკით „მარშრუტის დასრულება“. ალტერნატიული მარშრუტი წყვეტილი ხაზით ჩანს.</li>
+      <li>მონიშნე გარეთ შეხვედრის ადგილი, შეინახე და გადმოწერე PNG ან დაბეჭდე PDF-ად.</li>
+    </ol>
+  </details>
+  <div class="tool-bar no-print" role="toolbar" aria-label="ხელსაწყოები" id="tools"></div>
+  <div class="tool-bar no-print">
+    <input type="text" id="label" placeholder="ოთახის სახელი ან ჩანაწერი" aria-label="ოთახის სახელი ან ჩანაწერი" maxlength="40">
+    <button class="tool-btn" id="finishRoute" type="button">მარშრუტის დასრულება</button>
+    <button class="tool-btn" id="undo" type="button">უკან</button>
+    <button class="tool-btn" id="clear" type="button">გასუფთავება</button>
+    <select id="tpl" class="tool-btn" aria-label="შაბლონი"><option value="">შაბლონი…</option><option value="studio">ერთოთახიანი ბინა</option><option value="flat">ოროთახიანი ბინა</option><option value="house">კერძო სახლი</option></select>
+  </div>
+  <div class="planner-wrap"><canvas id="planner" width="840" height="560" aria-label="ევაკუაციის გეგმის ბადე"></canvas></div>
+  <div class="tool-bar no-print">
+    <button class="tool-btn" id="save" type="button">შენახვა ბრაუზერში</button>
+    <button class="tool-btn" id="png" type="button">PNG გადმოწერა</button>
+    <button class="tool-btn" id="print" type="button">დაბეჭდვა / PDF</button>
+    <span id="status" role="status"></span>
+  </div>
+  <p class="notice no-print">გეგმა ინახება მხოლოდ შენს ბრაუზერში და არსად იგზავნება. ხატვა მუშაობს თაგვით და შეხებით.</p>
+</section>
+{% endblock %}
+{% block extra_js %}<script src="{% static 'js/preparedness/evacuation.js' %}" defer></script>{% endblock %}

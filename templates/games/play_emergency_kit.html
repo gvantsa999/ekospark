@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+{% include "components/game_banner.html" %}
+<section class="container">
+  <div class="game-shell fade-in" id="ek-game" data-slug="{{ game.slug }}" data-max-score="{{ game.max_score }}">
+    <div class="hud">
+      <div><h2 style="margin:0;">{{ game.icon }} {{ game.title }}</h2><p style="margin:0;">{{ game.subtitle }}</p></div>
+      <span class="hud-stat">🎒 <span id="ek-count">0</span>/6</span>
+    </div>
+
+    <div id="ek-start-screen" class="text-center">
+      <p>{{ game.instructions|default:"აირჩიე 6 ყველაზე მნიშვნელოვანი ნივთი საგანგებო ჩანთისთვის." }}</p>
+      <button class="btn btn-primary" id="ek-start-btn">დაწყება ▶</button>
+    </div>
+
+    <div id="ek-play-screen" style="display:none;">
+      <div class="grid grid-4" id="ek-items"></div>
+      <div class="text-center mt-2">
+        <button class="btn btn-primary" id="ek-submit-btn" disabled>ჩანთის შემოწმება ✅</button>
+      </div>
+      <div class="game-feedback" id="ek-feedback"></div>
+    </div>
+
+    <div id="ek-end-screen" style="display:none;" class="text-center">
+      <h3 id="ek-end-title"></h3>
+      <p id="ek-end-desc"></p>
+      <p class="help-text">{{ game.educational_note }}</p>
+      <button class="btn btn-primary" id="ek-replay-btn">თავიდან თამაში 🔁</button>
+      <a href="{% url 'games:list' %}" class="btn btn-secondary">სხვა თამაშები</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block extra_js %}
+<script src="{% static 'js/games/emergency-kit.js' %}" defer></script>
+{% endblock %}

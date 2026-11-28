@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+{% include "components/sim_banner.html" %}
+<section class="container">
+  <div class="sim-shell fade-in" id="eq-sim" data-slug="{{ sim.slug }}">
+    <div class="hud">
+      <div><h2 style="margin:0;">{{ sim.icon }} {{ sim.title }}</h2><p style="margin:0;">{{ sim.summary }}</p></div>
+      <span class="hud-stat">🏚️ დაზიანება: <span id="eq-damage">0</span>%</span>
+    </div>
+
+    <div class="slider-row">
+      <label>მაგნიტუდა <span id="eq-mag-val">4.0</span></label>
+      <input type="range" id="eq-mag" min="10" max="90" value="40">
+    </div>
+
+    <div class="game-stage" style="min-height:280px;">
+      <svg viewBox="0 0 400 220" style="width:100%;max-width:480px;" id="eq-svg">
+        <rect x="0" y="180" width="400" height="40" fill="#8a6d4b"/>
+        <g id="eq-buildings">
+          <rect x="60" y="90" width="40" height="90" fill="#1a6e4c"/>
+          <rect x="140" y="60" width="45" height="120" fill="#2fa96b"/>
+          <rect x="220" y="100" width="40" height="80" fill="#1a6e4c"/>
+          <rect x="300" y="70" width="50" height="110" fill="#2fa96b"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="game-controls">
+      <button class="btn btn-primary" id="eq-start">▶ ძვრის დაწყება</button>
+      <button class="btn btn-secondary" id="eq-reset">↺ თავიდან</button>
+    </div>
+    <div class="game-feedback" id="eq-feedback"></div>
+
+    <div class="card mt-2">
+      <h3>რატომ ხდება ეს?</h3>
+      <p>{{ sim.description|default:"მაგნიტუდის ზრდასთან ერთად იზრდება ქანების რხევის ინტენსივობა, რაც ზრდის შენობების დაზიანების რისკს." }}</p>
+      <h3>უსაფრთხოების რჩევები</h3>
+      <p>{{ sim.safety_tips|default:"მიწისძვრის დროს დაიცავი 'დაეცი, დაიფარე, დაეჭირე' პრინციპი, დაემალე მაგარ მაგიდას ქვეშ და მოშორდი ფანჯრებს." }}</p>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block extra_js %}
+<script src="{% static 'js/simulations/earthquake.js' %}" defer></script>
+{% endblock %}

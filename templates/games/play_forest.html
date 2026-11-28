@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+{% include "components/game_banner.html" %}
+<section class="container">
+  <div class="game-shell fade-in" id="forest-game" data-slug="{{ game.slug }}" data-max-score="{{ game.max_score }}">
+    <div class="hud">
+      <div><h2 style="margin:0;">{{ game.icon }} {{ game.title }}</h2><p style="margin:0;">{{ game.subtitle }}</p></div>
+      <div style="display:flex;gap:.5rem;">
+        <span class="hud-stat">🌲 <span id="fg-health">100</span>%</span>
+        <span class="hud-stat">⭐ <span id="fg-score">0</span></span>
+      </div>
+    </div>
+    <div id="fg-start-screen" class="text-center">
+      <p>{{ game.instructions|default:"დააკლიკე საფრთხეებს სანამ ტყეს დააზიანებენ, ცეცხლი, ნაგავი და ხის ჭრა!" }}</p>
+      <button class="btn btn-primary" id="fg-start-btn">დაწყება ▶</button>
+    </div>
+    <div id="fg-play-screen" class="game-stage" style="display:none;position:relative;height:340px;">
+      <div id="fg-arena" style="position:absolute;inset:0;"></div>
+    </div>
+    <div id="fg-end-screen" style="display:none;" class="text-center">
+      <h3 id="fg-end-title"></h3>
+      <p id="fg-end-desc"></p>
+      <p class="help-text">{{ game.educational_note }}</p>
+      <button class="btn btn-primary" id="fg-replay-btn">თავიდან თამაში 🔁</button>
+      <a href="{% url 'games:list' %}" class="btn btn-secondary">სხვა თამაშები</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block extra_js %}
+<script src="{% static 'js/games/forest.js' %}" defer></script>
+{% endblock %}

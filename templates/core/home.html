@@ -1,0 +1,219 @@
+{% extends "base.html" %}
+{% load photos %}
+{% load static %}
+{% block content %}
+
+{% load photos %}{% photo 'hero-forest' as hero_url %}
+<section class="hero hero-cine"{% if not hero_location %} data-photo="hero-forest"{% endif %}{% if hero_location %} style="--photo:url('{{ hero_location.image.url }}')"{% elif hero_url %} style="--photo:url('{{ hero_url }}')"{% endif %}>
+  <div class="container hero-inner">
+    <div>
+      <span class="kicker" style="color:var(--sun-500)">EKOSPARK</span>
+      <h1>იცოდე. მოემზადე. დაიცავი.</h1>
+      <p class="lead">აღმოაჩინე ბუნების ძალა, გაიაზრე კლიმატის ცვლილება და ისწავლე, როგორ დაიცვა საკუთარი თავი და გარემო.</p>
+      <div class="hero-actions">
+        <a href="{% url 'core:explore' %}" class="btn btn-sun">დაიწყე აღმოჩენა</a>
+        <a href="{% url 'games:play' 'eco-quiz' %}" class="btn btn-secondary" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.5);">შეამოწმე შენი ცოდნა</a>
+      </div>
+    </div>
+    <div class="hero-float">
+      <div class="glass"><strong>112</strong><p>საგანგებო სიტუაციების ერთიანი ნომერი საქართველოში.</p></div>
+      <div class="glass"><strong>დღის ეკო-რჩევა</strong><p>{{ eco_tip }}</p></div>
+      <div class="glass"><strong>იცოდი?</strong><p>{{ eco_fact }}</p></div>
+    </div>
+  </div>
+</section>
+
+{% if user.is_authenticated and nav_profile %}
+<section class="section">
+  <div class="container">
+    <div class="xp-banner fade-in">
+      <div class="avatar-circle">{{ nav_profile.get_avatar_display|default:"🦊" }}</div>
+      <div class="grow">
+        <strong>{{ user.username }}</strong> · დონე {{ nav_profile.level }}
+        <div class="progress-track" style="margin-top:.4rem;">
+          <div class="progress-fill" data-target="{% widthratio nav_profile.xp nav_profile.xp_for_next_level 100 %}" style="width:0%;"></div>
+        </div>
+      </div>
+      <div class="badge-pill">⚡ {{ nav_profile.xp }} / {{ nav_profile.xp_for_next_level }} XP</div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if daily_challenge %}
+<section class="section" style="padding-top:0;">
+  <div class="container">
+    <div class="challenge-card fade-in">
+      <div style="display:flex;align-items:center;gap:1rem;">
+        <div class="icon-badge" style="font-size:2rem;">{{ daily_challenge.icon }}</div>
+        <div>
+          <h3 style="margin-bottom:.2rem;">დღის გამოწვევა: {{ daily_challenge.title }}</h3>
+          <p style="margin:0;">{{ daily_challenge.description }}</p>
+        </div>
+      </div>
+      {% if user.is_authenticated %}
+        {% if challenge_done %}
+          <span class="btn btn-secondary" style="pointer-events:none;">შესრულებულია ✔</span>
+        {% else %}
+          <button class="btn btn-primary" data-challenge-complete="{{ daily_challenge.slug }}">+{{ daily_challenge.xp_reward }} XP მიღება</button>
+        {% endif %}
+      {% else %}
+        <a href="{% url 'accounts:login' %}" class="btn btn-primary">შედი და მიიღე XP</a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% include "components/photo_band.html" with key="hero-mountains" kicker="ბუნება" title="საქართველოს ბუნება დაცვას იმსახურებს" text="ტყეებიდან მთის მდინარეებამდე, გაიგე რას ვკარგავთ კლიმატის ცვლილების დროს და რა შეგვიძლია გავაკეთოთ." href="/nature/" label="გამოიკვლიე ბუნება" %}
+<section class="section">
+  <div class="container">
+    <div class="section-head"><div><span class="kicker">ფოტო-გალერეა</span><h2>ბუნება, რომლის დაცვაც გვინდა</h2></div></div>
+    {% gallery 'forest' 'river' 'wildlife' 'waterfall' 'flowers' 'lake' as shots %}
+    <div class="gallery">
+      {% for g in shots %}<figure data-photo="{{ g.key }}">{% if g.url %}<img src="{{ g.url }}" alt="{{ g.caption }}" loading="lazy">{% else %}<span class="ph-empty" aria-hidden="true">{{ g.emoji }}</span>{% endif %}<figcaption>{{ g.caption }}</figcaption></figure>{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="dark-section section">
+  <div class="container">
+    <div class="section-head"><div><span class="kicker">უსაფრთხოება</span><h2>მოემზადე სტიქიისთვის</h2><p>პრაქტიკული ინსტრუმენტები, რომლებიც სახლში და ოჯახთან ერთად შეგიძლია გამოიყენო.</p></div></div>
+    <div class="grid grid-3">
+      <a href="{% url 'preparedness:evacuation' %}" class="photo-card"><span class="emoji">🏠</span><div class="overlay"><h3>ევაკუაციის გეგმა</h3><p>დახაზე სახლის გეგმა და გასასვლელი გზები.</p></div></a>
+      <a href="{% url 'preparedness:family' %}" class="photo-card"><span class="emoji">👨‍👩‍👧</span><div class="overlay"><h3>ოჯახის გეგმა</h3><p>საკონტაქტო ნომრები და შეხვედრის ადგილი.</p></div></a>
+      <a href="{% url 'preparedness:map' %}" class="photo-card"><span class="emoji">🗺️</span><div class="overlay"><h3>საქართველოს რუკა</h3><p>რეგიონები და საგანმანათლებლო ინფორმაცია.</p></div></a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div><h2>🎮 პოპულარული თამაშები</h2><p>ისწავლე თამაშით, თითოეული თამაში გასწავლის რეალურ ეკო-უნარებს.</p></div>
+      <a href="{% url 'games:list' %}" class="btn btn-secondary btn-sm">ყველა თამაში</a>
+    </div>
+    <div class="grid grid-3">
+      {% for game in games %}
+      <a href="{{ game.get_absolute_url }}" class="card" style="text-decoration:none;">
+        {% include "components/game_thumb.html" %}
+        <h3>{{ game.title }}</h3>
+        <p>{{ game.subtitle }}</p>
+        <div class="card-footer">
+          <span class="tag tag-{{ game.difficulty }}">{{ game.get_difficulty_display }}</span>
+          <span class="badge-pill">⚡ {{ game.xp_reward }} XP</span>
+        </div>
+      </a>
+      {% empty %}
+      <p class="empty-state">თამაშები მალე დაემატება.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head">
+      <div><h2>🌋 სიმულაციების ლაბორატორია</h2><p>შეცვალე პარამეტრები და ნახე რეალურ დროში როგორ ვითარდება სტიქიები.</p></div>
+      <a href="{% url 'simulations:list' %}" class="btn btn-secondary btn-sm">ყველა სიმულაცია</a>
+    </div>
+    <div class="grid grid-3">
+      {% for sim in sims %}
+      <a href="{{ sim.get_absolute_url }}" class="card" style="text-decoration:none;">
+        {% include "components/sim_thumb.html" %}
+        <h3>{{ sim.title }}</h3>
+        <p>{{ sim.summary }}</p>
+      </a>
+      {% empty %}
+      <p class="empty-state">სიმულაციები მალე დაემატება.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% if featured_nature %}
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div><h2>🏞️ საქართველოს ბუნება</h2><p>გამოირჩეული ადგილები საქართველოს ეროვნული პარკებიდან და ტყეებიდან.</p></div>
+      <a href="{% url 'nature:list' %}" class="btn btn-secondary btn-sm">ყველა ლოკაცია</a>
+    </div>
+    <div class="grid grid-4">
+      {% for loc in featured_nature %}
+      <a href="{{ loc.get_absolute_url }}" class="card media-card" style="text-decoration:none;">
+        {% if loc.image %}
+          <img src="{{ loc.image.url }}" alt="{{ loc.name }}" class="media-card-img" loading="lazy">
+        {% else %}
+          <div class="media-card-fallback">{{ loc.icon }}</div>
+        {% endif %}
+        <h3>{{ loc.name }}</h3>
+        <p>{{ loc.region }}</p>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if latest_articles %}
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head">
+      <div><h2>📘 ბოლო სტატიები</h2><p>ისწავლე მეტი საქართველოს ბუნების, კლიმატისა და გარემოს დაცვის შესახებ.</p></div>
+      <a href="{% url 'learning:list' %}" class="btn btn-secondary btn-sm">ყველა სტატია</a>
+    </div>
+    <div class="grid grid-3">
+      {% for article in latest_articles %}
+      <a href="{{ article.get_absolute_url }}" class="card media-card" style="text-decoration:none;">
+        {% if article.cover_image %}
+          <img src="{{ article.cover_image.url }}" alt="{{ article.title }}" class="media-card-img" loading="lazy">
+        {% else %}
+          <div class="media-card-fallback" data-photo="{% article_key article %}">📄</div>
+        {% endif %}
+        <h3>{{ article.title }}</h3>
+        <p>{{ article.summary }}</p>
+        <span class="tag">{{ article.reading_minutes }} წთ კითხვა</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if disasters %}
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div><h2>⚠️ ბუნებრივი კატასტროფებისთვის მზადყოფნა</h2><p>გაიგე რა ნიშნებს მიაქციო ყურადღება და როგორ იმოქმედო უსაფრთხოდ.</p></div>
+      <a href="{% url 'disasters:list' %}" class="btn btn-secondary btn-sm">ყველა კატასტროფა</a>
+    </div>
+    <div class="grid grid-4">
+      {% for d in disasters %}
+      <a href="{{ d.get_absolute_url }}" class="card" style="text-decoration:none;">
+        {% photo d.kind as dph %}<div class="thumb" data-photo="{{ d.kind }}"{% if dph %} style="--photo:url('{{ dph }}')"{% endif %} aria-hidden="true"><span>{{ d.icon }}</span></div>
+        <h3>{{ d.title }}</h3>
+        <p>{{ d.what_is_it|truncatewords:16 }}</p>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section section-alt">
+  <div class="container grid grid-2" style="align-items:center;">
+    <div>
+      <h2>მზად ხარ დაიცვა ბუნება?</h2>
+      <p>დარეგისტრირდი, აირჩიე შენი მკვლევარის ტიპი და დაიწყე XP-ის შეგროვება ყოველდღიური გამოწვევებით.</p>
+      <a href="{% url 'accounts:signup' %}" class="btn btn-primary">უფასო რეგისტრაცია</a>
+    </div>
+    <div class="grid grid-2">
+      <div class="card"><div class="icon-badge">🦊</div><h3>Nature Explorer</h3><p>ბუნების და ეკოსისტემების მოყვარული.</p></div>
+      <div class="card"><div class="icon-badge">🌡️</div><h3>Climate Hero</h3><p>კლიმატის ცვლილების წინააღმდეგ მებრძოლი.</p></div>
+      <div class="card"><div class="icon-badge">🧭</div><h3>Adventure Learner</h3><p>თამაშებით სწავლის მოყვარული.</p></div>
+      <div class="card"><div class="icon-badge">🦺</div><h3>Disaster Ready</h3><p>მზადყოფნა საგანგებო სიტუაციებისთვის.</p></div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
